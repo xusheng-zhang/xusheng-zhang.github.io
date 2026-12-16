@@ -8,7 +8,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -32,19 +32,52 @@
   <div class="wrap">
     <!-- HOW TO ADD A PAPER: copy an <li>…</li> block, put it at the top,
          and bump the number in <span class="pub-num">. Newest first. -->
-    <!-- Topic filter. Each paper's <li> has data-cat="markov", "distributed", "learning" or "other".
+    <!-- Topic filter. Each paper's <li> has data-cat="sampling", "distributed", "network" or "other";
+         AI-assisted papers also carry "ai" (e.g. data-cat="sampling ai"), so they show under both buttons.
          Without JavaScript every paper is shown. -->
     <div class="pub-filter" role="group" aria-label="Filter publications by topic">
       <button type="button" data-filter="all" aria-pressed="true">All <span class="count"></span></button>
-      <button type="button" data-filter="markov" aria-pressed="false">Markov chains for statistical physics <span class="count"></span></button>
+      <button type="button" data-filter="sampling" aria-pressed="false">Sampling algorithms <span class="count"></span></button>
       <button type="button" data-filter="distributed" aria-pressed="false">Distributed algorithms <span class="count"></span></button>
-      <button type="button" data-filter="learning" aria-pressed="false">Learning algorithms <span class="count"></span></button>
+      <button type="button" data-filter="network" aria-pressed="false">Network design <span class="count"></span></button>
       <button type="button" data-filter="other" aria-pressed="false">Others <span class="count"></span></button>
+      <button type="button" data-filter="ai" aria-pressed="false">AI-assisted <span class="count"></span></button>
     </div>
+    <p class="pub-ai-note" id="ai-note" hidden>These papers are the result of research carried out in interaction with AI models; each paper describes how.</p>
 
     <ol class="pubs">
 
-      <li data-cat="markov">
+      <li data-cat="sampling ai">
+        <span class="pub-num">16.</span>
+        <div>
+          <div class="pub-title">Sampling Independent Sets on Random Regular Graphs Throughout Non-Reconstruction</div>
+          <div class="pub-authors">with Andreas Galanis</div>
+          <div class="pub-venue"><span class="line"><span class="pub-tag">PREPRINT</span>2026 <span class="pub-tag pub-tag-ai">AI-ASSISTED</span></span></div>
+          <div class="pub-links"><a href="https://arxiv.org/abs/2612.25081">arXiv</a></div>
+        </div>
+      </li>
+
+      <li data-cat="sampling ai">
+        <span class="pub-num">15.</span>
+        <div>
+          <div class="pub-title">Sampling Colourings of <span class="math"><i>G</i>(<i>n</i>,&thinsp;<i>d</i>/<i>n</i>)</span> Down to Non-Reconstruction</div>
+          <div class="pub-authors">with Andreas Galanis</div>
+          <div class="pub-venue"><span class="line"><span class="pub-tag">PREPRINT</span>2026 <span class="pub-tag pub-tag-ai">AI-ASSISTED</span></span></div>
+          <div class="pub-links"><a href="https://arxiv.org/abs/2611.40185">arXiv</a></div>
+        </div>
+      </li>
+
+      <li data-cat="sampling ai">
+        <span class="pub-num">14.</span>
+        <div>
+          <div class="pub-title">Rapid Mixing of Potts Glauber Dynamics Throughout Uniqueness</div>
+          <div class="pub-authors">with Antonio Blanca, Reza Gheissari, and Heehyun Park</div>
+          <div class="pub-venue"><span class="line"><span class="pub-tag">PREPRINT</span>2026 <span class="pub-tag pub-tag-ai">AI-ASSISTED</span></span></div>
+          <div class="pub-links"><a href="https://arxiv.org/abs/2610.42059">arXiv</a></div>
+        </div>
+      </li>
+
+      <li data-cat="sampling">
         <span class="pub-num">13.</span>
         <div>
           <div class="pub-title">Uniqueness and Mixing in the Low-Temperature Random-Cluster Model on Trees and Random Graphs</div>
@@ -54,7 +87,7 @@
         </div>
       </li>
 
-      <li data-cat="markov">
+      <li data-cat="sampling">
         <span class="pub-num">12.</span>
         <div>
           <div class="pub-title">Fast Mixing for Low-Temperature Potts Models via Poisson Trees</div>
@@ -71,13 +104,13 @@
           <div class="pub-title">Triangle-Free Coloring in LOCAL via Resilient Lovász Local Lemma</div>
           <div class="pub-authors">with Peter Davies-Peck</div>
           <div class="pub-venue">
-            <span class="line"><span class="pub-tag">CONF</span>DISC 2026 (to appear)</span>
+            <span class="line"><span class="pub-tag">CONF</span><a href="https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.DISC.2026.29">DISC 2026</a></span>
           </div>
           <div class="pub-links"><a href="https://arxiv.org/abs/2608.13357">arXiv</a></div>
         </div>
       </li>
 
-      <li data-cat="distributed">
+      <li data-cat="network">
         <span class="pub-num">10.</span>
         <div>
           <div class="pub-title">Mixing Matrix Design for Energy-efficient Decentralized Federated Learning</div>
@@ -89,7 +122,7 @@
         </div>
       </li>
 
-      <li data-cat="learning">
+      <li data-cat="other">
         <span class="pub-num">9.</span>
         <div>
           <div class="pub-title">One-Shot Learning for <i>k</i>-SAT</div>
@@ -98,11 +131,23 @@
             <span class="line"><span class="pub-tag">JOURNAL</span><a href="https://www.sciencedirect.com/science/article/pii/S089054012500121X"><em>Information and Computation</em>, vol. 307, 2025</a></span>
             <span class="line"><span class="pub-tag">CONF</span>Extended abstract in <a href="https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ICALP.2025.84">ICALP 2025</a></span>
           </div>
-          <div class="pub-links"><a href="https://arxiv.org/abs/2502.07135">arXiv</a></div>
+          <div class="pub-links"><a href="https://arxiv.org/abs/2502.07135v3">arXiv</a></div>
         </div>
       </li>
 
-      <li data-cat="markov">
+      <!-- Shown ONLY on the AI-assisted tab: arXiv v4 of #9 is AI-assisted;
+           the ICALP 2025 and Information and Computation versions (entry #9 above) are not. -->
+      <li data-cat="ai" class="ai-only" hidden>
+        <span class="pub-num">9.</span>
+        <div>
+          <div class="pub-title">One-Shot Learning for <i>k</i>-SAT</div>
+          <div class="pub-authors">with Andreas Galanis and Leslie Ann Goldberg</div>
+          <div class="pub-venue"><span class="line"><span class="pub-tag">PREPRINT</span><span class="pub-tag pub-tag-ai">AI-ASSISTED</span></span></div>
+          <div class="pub-links"><a href="https://arxiv.org/abs/2502.07135v4">arXiv v4</a></div>
+        </div>
+      </li>
+
+      <li data-cat="sampling">
         <span class="pub-num">8.</span>
         <div>
           <div class="pub-title">Mean-field Potts and Random-Cluster Dynamics from High-Entropy Initializations</div>
@@ -115,7 +160,7 @@
         </div>
       </li>
 
-      <li data-cat="markov">
+      <li data-cat="sampling">
         <span class="pub-num">7.</span>
         <div>
           <div class="pub-title">Diameters of Symmetric and Lifted Simple Exclusion Models</div>
@@ -128,7 +173,7 @@
         </div>
       </li>
 
-      <li data-cat="distributed">
+      <li data-cat="network">
         <span class="pub-num">6.</span>
         <div>
           <div class="pub-title">Energy-efficient Decentralized Learning via Graph Sparsification</div>
@@ -140,7 +185,7 @@
         </div>
       </li>
 
-      <li data-cat="markov">
+      <li data-cat="sampling">
         <span class="pub-num">5.</span>
         <div>
           <div class="pub-title">Rapid Mixing of Global Markov Chains via Spectral Independence: the Unbounded Degree Case</div>
@@ -153,7 +198,7 @@
         </div>
       </li>
 
-      <li data-cat="learning">
+      <li data-cat="other">
         <span class="pub-num">4.</span>
         <div>
           <div class="pub-title">Robustness Evaluation of Multi-agent Reinforcement Learning Algorithms Using GNAs</div>
@@ -164,7 +209,7 @@
         </div>
       </li>
 
-      <li data-cat="distributed">
+      <li data-cat="network">
         <span class="pub-num">3.</span>
         <div>
           <div class="pub-title">Laplacian Matrix Sampling for Communication-efficient Decentralized Learning</div>
@@ -175,7 +220,7 @@
         </div>
       </li>
 
-      <li data-cat="markov">
+      <li data-cat="sampling">
         <span class="pub-num">2.</span>
         <div>
           <div class="pub-title">The Critical Mean-field Chayes–Machta Dynamics</div>
@@ -188,7 +233,7 @@
         </div>
       </li>
 
-      <li data-cat="other">
+      <li data-cat="network">
         <span class="pub-num">1.</span>
         <div>
           <div class="pub-title">An Approximation Algorithm for Incrementally Deploying SDN Forwarding Devices</div>
@@ -213,16 +258,22 @@
   // Topic filter for the publication list. Links like publications.html#markov open pre-filtered.
   (function () {
     var items = document.querySelectorAll('ol.pubs > li');
+    // "ai-only" entries (an AI-assisted arXiv version of a paper listed elsewhere) appear only on the AI-assisted tab.
+    function shows(li, f) {
+      if (f === 'all') return !li.classList.contains('ai-only');
+      return li.dataset.cat.split(' ').indexOf(f) >= 0;
+    }
     var buttons = document.querySelectorAll('.pub-filter button');
     buttons.forEach(function (b) {
       var f = b.dataset.filter, n = 0;
-      items.forEach(function (li) { if (f === 'all' || li.dataset.cat === f) n++; });
+      items.forEach(function (li) { if (shows(li, f)) n++; });
       b.querySelector('.count').textContent = n;
     });
     function apply(f) {
       if (!document.querySelector('.pub-filter [data-filter="' + f + '"]')) f = 'all';
       buttons.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.filter === f); });
-      items.forEach(function (li) { li.hidden = !(f === 'all' || li.dataset.cat === f); });
+      items.forEach(function (li) { li.hidden = !shows(li, f); });
+      var note = document.getElementById('ai-note'); if (note) note.hidden = (f !== 'ai');
     }
     buttons.forEach(function (b) {
       b.addEventListener('click', function () {

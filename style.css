@@ -338,3 +338,14 @@ ol.pubs.selected > li { grid-template-columns: 1fr; padding: 14px 0; }
 
 /* keep superscripts from stretching line height */
 sup { line-height: 0; }
+
+/* AI-assisted papers */
+.pub-tag.pub-tag-ai { background: transparent; border: 1px solid var(--accent); margin-left: 6px; }
+.pub-ai-note { color: var(--muted); font-size: .92rem; margin: 0 0 8px; }
+
+/* inline math in titles, TeX-like */
+.math { font-family: var(--serif); font-weight: 600; font-size: 1.08em; white-space: nowrap; letter-spacing: .01em; }
+.math i { font-style: italic; padding-right: .04em; }
+
+/* note under an entry (e.g. which version is AI-assisted) */
+.pub-note { color: var(--muted); font-size: .9rem; margin-top: 2px; }
